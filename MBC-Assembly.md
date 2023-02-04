@@ -301,8 +301,8 @@ FUNC main
    call update_direction
    call increment_shot_timer
 
-   # if it's time to shoot, take the shot and reset the timer
-   if_gtef 2 1
+   # if it's time to shoot, shoot and reset the timer
+   if_gtef 0 1
       shoot
       regf 0 0
    endif
