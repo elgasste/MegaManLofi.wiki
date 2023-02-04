@@ -354,3 +354,21 @@ All in all, this basically says "our enemy should face toward the player and sho
 #### Compilation
 
 If we did everything correctly, this code should compile down to 27 MBC instructions (it would be 26 if the "main" function was at the top), meaning this enemy's AI will be entirely encapsulated in only 108 bytes of memory.
+
+## Upsides, Downsides and Takeaways
+
+### Upsides
+
+- Even though assembly is tough, it's not nearly as tough as writing MBC by hand.
+- Having a compiler with error handling makes it much easier to avoid bad bytecode.
+- Compilation can be totally abstracted away from the game, so all the bytecode can be pre-compiled and stored in files to be loaded at runtime.
+
+### Downsides
+
+- It's still assembly. Using registers instead of variables is really confusing.
+- The compiler is not complex, so it's still easy to get into situations like infinite loops and register slot out-of-bounds exceptions.
+- The list of getters and setters could become very long, so adding them might get tedious.
+
+### Takeaways
+
+I'll have more insight into whether MBC Assembly is a great idea or doesn't work at all once I use it to actually program and enemy's AI. I get the feeling more complex things (like bosses) might end up with hundreds of lines of code, but I guess that's to be expected? I'm sure the compiler isn't bug-free either, and could definitely be more structured.
