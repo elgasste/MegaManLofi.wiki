@@ -38,6 +38,19 @@ FUNC add_numbers
 RET
 ```
 
+Third example of invalid code ("add_numbers" is defined twice):
+
+```
+FUNC main
+RET
+
+FUNC add_numbers
+RET
+
+FUNC add_numbers
+RET
+```
+
 Example of valid code:
 
 ```
@@ -109,12 +122,12 @@ RET
 FUNC main
    IF_EQI 0 1
       IF_EQI 1 2
-         ADDI 0 1
+         ADDI 0 1 1
       ELSE
-         ADDI 1 2
+         ADDI 1 2 2
    ELSE
       ENDIF   # ENDIF is in the wrong spot
-      ADDI 2 3
+      ADDI 2 3 2
    ENDIF
 RET
 ```
@@ -124,10 +137,10 @@ Example of valid conditional commands:
 ```
 FUNC main
    IF_EQI 0 1
-      ADDI 0 1
+      ADDI 0 1 3
    ELSE
       IF_EQI 1 2
-         ADDI 1 2
+         ADDI 1 2 2
       ENDIF
    ENDIF
 RET
@@ -135,12 +148,112 @@ RET
 
 #### Loop Commands
 
-(WIP)
+Raw MBC does not include specific loop commands, but MBC Assembly emulates them with `WHILE_` commands. The following rules apply:
+
+- Any `WHILE_` command must have a corresponding `ENDWHILE` command
+- A loop can have any number of `BREAK` commands inside it, but `BREAK` commands are not allowed outside loops
+- Nested loops are allowed, as long as they are properly terminated
+- Loops inside of conditional commands are allowed, but must be terminated inside the condition command
+
+Several variations of loop commands are available, see `MbcAsmDefines.h` for an entire list.
+
+Examples of invalid loop commands:
+
+```
+FUNC main
+   WHILE_LTF 0 1   # no corresponding ENDWHILE
+      ADDF 0 1 2
+RET
+```
+
+```
+FUNC main
+   WHILE_LTF 0 1
+      ADDF 0 1 3
+   ENDWHILE
+
+   BREAK  # break is outside of loop
+RET
+```
+
+```
+FUNC main
+   WHILE_LTF 0 1
+      WHILE_LTF 1 2  # no corresponding ENDWHILE
+         ADDF 0 1 1
+   ENDWHILE
+RET
+```
+
+```
+FUNC main
+   IF_EQI 0 1
+      WHILE_LTF 1 2
+         ADDF 0 1 2
+   ELSE
+      ENDWHILE  # this is in the wrong place
+      ADDF 1 0 1
+   ENDIF
+RET
+```
+
+Example of a valid loop:
+
+```
+FUNC main
+   WHILE_LTF 0 1
+      IF_EQI 0 3
+         WHILE_EQF 1 2
+            ADDF 1 0 1
+         ENDIF
+      ELSE
+         BREAK
+      ENDIF
+   ENDWHILE
+RET
+```
+
+Under the hood, loop commands simply compile down to a series of `MBCBR_` and `MBCCMD_GOTO` commands, this is just a simple way of visualizing them.
 
 #### Register Commands
 
-(WIP)
+MBC Assembly's register commands are very simple. `REG` will place a number in the specified index (zero-based) of the specified register (either `int` or `float` register), and `CLEARREG` will reset all the values of the specified register back to zero. Some examples:
+
+```
+FUNC main
+   REGI 7 3   # puts the number 3 into the 7th slot of the int register
+   REGF 0 3.2 # puts the number 3.2 into the 0th slot of the float register
+
+   CLEARIREG  # resets all the slots of the int register to zero
+   CLEARFREG  # resets all the slots of the float register to zero
+RET
+```
+
+Note that although all register values default to zero, register slots will retain their current value across any calls to `MbcVirtualMachine::Tick()`.
 
 #### Math Commands
 
-(WIP)
+Unfortunately MBC Assembly doesn't (currently) support math operations with inline numbers, so you'll need to make use of the registers. Math operations take three arguments:
+
+1) the register index of the left-side number
+2) the register index of the right-side number
+3) the register index where the result will be stored
+
+The only exception to this is `ABS` commands, which only take two arguments:
+
+1) the register index of the number
+2) the register index where the absolute value of the number will be stored
+
+Addition, subtraction, multiplication and division are all supported (see `MbcAsmDefines.h` for all commands).
+
+Some examples:
+
+```
+FUNC main
+   # number order is: <command> <left number> <right number> <result index>
+   SUBF 1 2 3  # (float register 3) = (float register 1) - (float register 2)
+   DIVI 4 5 6  # (int register 6) = (int register 4) / (int register 5)
+
+   ABSF 6 8  # (float register 8) = absolute_value( float register 6 )
+RET
+```
