@@ -276,12 +276,12 @@ Just for fun, here's a sample enemy behavior that might be close to something yo
 # [0] : elapsed seconds
 # [1] : seconds to wait before shooting
 # [2] : last frame's seconds elapsed
-# [3] : the player's X location
+# [3] : player's X location
 # [4] : enemy's X location
 #
 # Int Registers:
 # [0] : first run indicator (0 means first run, non-zero means subsequent run)
-# [1] : the direction we're facing (0 = left, 1 = right)
+# [1] : the direction the enemy is facing (0 = left, 1 = right)
 ##################################################################################
 
 FUNC init
