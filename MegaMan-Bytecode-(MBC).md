@@ -87,10 +87,21 @@ If you feed this bytestream into an `MbcVirtualMachine` and call `Tick()`, the r
 - float register 4 will contain 3.2
 - float register 5 will contain 7.7
 
-### How Does This Apply To AI?
+### Branching And Subroutines
 
-From what you've read here, it sounds like this is just a really difficult way to do math, right? What I didn't mention is that you can use MBC to retrieve information about the game world as well, and use MBC logic to manipulate it. This includes things like the player's location, the player's health, the enemy's health, what direction the player is headed, the list goes on and on. This gives MBC the potential to be very powerful in defining an Entity's behavior, since MBC also supports branching and subroutines.
+From what you've read so far, it sounds like this is just a really difficult way to do math, right? How does that help us with AI? That's where logic and subroutines come in. MBC has the capability of comparing two register values (using any one of the `MBCBR_` instructions) and branching to different sections of code based on the result (think of these as `if/else` statements). Furthermore, MBC has a rudimentary "call stack", whereupon you can use an `MBCCMD_SUBR` to branch to a subroutine, which will return to the current line of bytecode upon a `MBCCMD_RET` call.
+
+I also haven't mentioned that the crux of using MBC for AI is using functions to retrieve data about the game world. For example, MBC for an enemy behavior will have access to the player's location/velocity/health/etc, as well as its own location/velocity/health/etc, data about other entities in the arena, frame information, the list goes on. With access to this information, MBC for a very simple enemy might look something like this:
+
+- get the player's X location
+- if the player is to the left of us, face left, otherwise face right
+- get the elapsed time since the last frame, and add it to a counter
+- if the counter has reached 2 seconds...
+   - shoot our gun
+   - reset the counter
+
+This is a very simple behavior, but it has the potential to become a very complex bytestream that defines our enemy's behavior. Of course, the more complex the bytestream, the more difficult it becomes to write, which brings us to...
 
 ## MBC Assembly
 
-Naturally, writing bytecode by hand is HARD. That's why I put together a SECOND language to hopefully make it easier to write AI behavior. It's called "MBC Assembly", you can learn more [on the wiki page](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly).
+Naturally, writing bytecode by hand is HARD. That's why I put together a SECOND language to hopefully make it easier to write AI behavior. It's called "MBC Assembly", [see the wiki page](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly) for more information.
