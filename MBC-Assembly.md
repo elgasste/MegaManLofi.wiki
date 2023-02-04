@@ -257,3 +257,11 @@ FUNC main
    ABSF 6 8  # (float register 8) = absolute_value( float register 6 )
 RET
 ```
+
+#### Getters And Setters
+
+(fill this out when we actually have getters and setters for something)
+
+### Sample Behavior
+
+(think of something cool to do here)
