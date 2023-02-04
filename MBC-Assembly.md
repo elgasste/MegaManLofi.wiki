@@ -262,13 +262,15 @@ RET
 
 (fill this out when we actually have getters and setters for something)
 
-### Compilation
+## Compilation
 
 Once your code is ready to go, it's as simple as calling `MbcAsmCompiler::Compile()`. The compiler should detect and syntax errors and throw an `std::exception` with a message explaining what went wrong, as well as the problematic line (if available). If compilation is successful, you'll receive a `std::vector<mbc_instruction>`, which is a bytestream that can be fed directly into an `MbcVirtualMachine`!
 
-### Sample Behavior
+## Sample Behavior
 
-Just for fun, here's a sample enemy behavior that might be close to something you'd actually write (remember that commands are case-insensitive and can be mixed and matched, like I'm doing here):
+Just for fun, here's a sample enemy behavior that might be close to something you'd actually write (remember that commands are case-insensitive and can be mixed and matched, like I'm doing here).
+
+#### The Code
 
 ```
 ##################################################################################
@@ -306,9 +308,11 @@ FUNC main
       shoot
       regf 0 0
    endif
+
 RET
 
 FUNC update_direction
+
    get_enemylocationX 4
 
    if_ltf 3 4
@@ -320,6 +324,7 @@ FUNC update_direction
    endif
 
    set_enemydirection 1
+
 RET
 
 FUNC increment_shot_timer
@@ -329,6 +334,8 @@ RET
 ```
 
 _(note that I made up the commands `get_frameseconds`, `get_playerlocationX`, `get_enemylocationX`, `set_enemydirection` and `shoot` just for this example, but they're very close to what real getters and setters will look like. I also made up the fact that 0 is "left" and 1 is "right".)_
+
+#### What's It Do?
 
 Here's what this is doing on every call to `MbcVirtualMachine::Tick()`:
 
@@ -343,3 +350,7 @@ Here's what this is doing on every call to `MbcVirtualMachine::Tick()`:
 - Check if the total elapsed time is over 2 seconds. If it is, shoot, and then reset our elapsed time counter.
 
 All in all, this basically says "our enemy should face toward the player and shoot a bullet every 2 seconds". Yes, it's a little difficult to follow, but imagine writing all of that in raw MBC!
+
+#### Compilation
+
+If we did everything correctly, this code should compile down to 27 MBC instructions (it would be 26 if the "main" function was at the top), meaning this enemy's AI will be entirely encapsulated in only 108 bytes of memory.
