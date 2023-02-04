@@ -8,7 +8,7 @@ An `MbcVirtualMachine` contains two arrays of data known as "registers", one bei
 
 ## MBC Instruction Breakdown
 
-### Overview
+### Structure
 
 A single instruction in MBC is stored in an `mbc_instruction` value, which is simply a `typedef unsigned int`. This means one instruction has 32 bits of data, which are arranged as such:
 
@@ -86,6 +86,10 @@ If you feed this bytestream into an `MbcVirtualMachine` and call `Tick()`, the r
 - float register 3 will contain 4.5
 - float register 4 will contain 3.2
 - float register 5 will contain 7.7
+
+### How Does This Apply To AI?
+
+From what you've read here, it sounds like this is just a really difficult way to do math, right? What I didn't mention is that you can use MBC to retrieve information about the game world as well, and use MBC logic to manipulate it. This includes things like the player's location, the player's health, the enemy's health, what direction the player is headed, the list goes on and on. This gives MBC the potential to be very powerful in defining an Entity's behavior, since MBC also supports branching and subroutines.
 
 ## MBC Assembly
 
