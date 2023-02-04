@@ -262,6 +262,84 @@ RET
 
 (fill this out when we actually have getters and setters for something)
 
+### Compilation
+
+Once your code is ready to go, it's as simple as calling `MbcAsmCompiler::Compile()`. The compiler should detect and syntax errors and throw an `std::exception` with a message explaining what went wrong, as well as the problematic line (if available). If compilation is successful, you'll receive a `std::vector<mbc_instruction>`, which is a bytestream that can be fed directly into an `MbcVirtualMachine`!
+
 ### Sample Behavior
 
-(think of something cool to do here)
+Just for fun, here's a sample enemy behavior that might be close to something you'd actually write (remember that commands are case-insensitive and can be mixed and matched, like I'm doing here):
+
+```
+##################################################################################
+# Float Registers:
+# [0] : elapsed seconds
+# [1] : seconds to wait before shooting
+# [2] : last frame's seconds elapsed
+# [3] : the player's X location
+# [4] : enemy's X location
+#
+# Int Registers:
+# [0] : first run indicator (0 means first run, non-zero means subsequent run)
+# [1] : the direction we're facing (0 = left, 1 = right)
+##################################################################################
+
+FUNC init
+   regf 1 2 # wait 2 seconds before shooting
+RET
+
+FUNC main
+
+   # if it's our first run, initialize stuff
+   if_eqi 0 0
+      call init
+      regi 0 1
+   endif
+
+   get_playerlocationX 3
+
+   call update_direction
+   call increment_shot_timer
+
+   # if it's time to shoot, take the shot and reset the timer
+   if_gtef 2 1
+      shoot
+      regf 0 0
+   endif
+RET
+
+FUNC update_direction
+   get_enemylocationX 4
+
+   if_ltf 3 4
+      # player is to the left of the enemy
+      regi 1 0   # face left
+   else
+      # player is to the right (or on the same coordinate) of the enemy
+      regi 1 1   # face right
+   endif
+
+   set_enemydirection 1
+RET
+
+FUNC increment_shot_timer
+   get_frameseconds 2
+   addf 0 2 0
+RET
+```
+
+_(note that I made up the commands `get_frameseconds`, `get_playerlocationX`, `get_enemylocationX`, `set_enemydirection` and `shoot` just for this example, but they're very close to what real getters and setters will look like. I also made up the fact that 0 is "left" and 1 is "right".)_
+
+Here's what this is doing on every call to `MbcVirtualMachine::Tick()`:
+
+- If we haven't run this script yet, initialize the shot timer.
+   - We can tell if it's the first time by checking if the int register slot 0 has a value of 0, then setting it to 1 to indicate it's not the first time running.
+   - Float register slot 1 is where we store how many seconds to wait before shooting, so we set its value to 2.
+- Get the player's X location and store it in float register 3.
+- Call the `update_direction` function, which gets the enemy's location and compares it to the player, then faces whichever direction the player is location at.
+   - Note that `set_enemydirection 1` means "set the enemy's direction to whatever is stored in int register slot 1", it does NOT mean "set the enemy's direction to 1", this can be confusing.
+- Get the number of seconds elapsed over the last frame and store it in float register slot 2.
+- Increment our counter by adding the current total elapsed time to the last frame's elapsed time.
+- Check if the total elapsed time is over 2 seconds. If it is, shoot, and then reset our elapsed time counter.
+
+All in all, this basically says "our enemy should face toward the player and shoot a bullet every 2 seconds". Yes, it's a little difficult to follow, but imagine writing all of that in raw MBC!
