@@ -93,4 +93,4 @@ From what you've read here, it sounds like this is just a really difficult way t
 
 ## MBC Assembly
 
-Naturally, writing bytecode by hand is HARD. That's why I put together a SECOND language to hopefully make it easier to write AI behavior. It's called "MBC Assembly", you can learn more here (add link).
+Naturally, writing bytecode by hand is HARD. That's why I put together a SECOND language to hopefully make it easier to write AI behavior. It's called "MBC Assembly", you can learn more [on the wiki page](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly).
