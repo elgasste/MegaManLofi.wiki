@@ -260,7 +260,20 @@ RET
 
 #### Getters And Setters
 
-(fill this out when we actually have getters and setters for something)
+These commands are the meat of `Behavior` classes, such as `EntityBehavior`. They allow MBC Assembly code to access actual game data and sent commands to update that data as necessary. A full list of getters and setters can be found in `MbcAsmDefines.h`, but here are a few examples of things you can access/update:
+
+```
+FUNC main
+
+   GET_velocityX 3       # get the entity's X-velocity and store it in float register 3
+   GET_direction 4       # get the entity's direction (as an int) and store it in int register 4
+   GET_playerHealth 1    # get the player's health and store it in int register 1
+
+   SET_velocityY 3       # set the entity's Y-velocity to whatever is stored in float register 3
+   SET_direction 0       # set the entity's direction to whatever is stored in int register 0
+
+RET
+```
 
 ## Compilation
 
