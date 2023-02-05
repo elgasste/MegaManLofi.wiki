@@ -287,7 +287,7 @@ Just for fun, here's a sample enemy behavior that might be close to something yo
 ##################################################################################
 
 FUNC init
-   regf 1 2 # wait 2 seconds before shooting
+   regf 1 2   # wait 2 seconds before shooting
 RET
 
 FUNC main
@@ -298,10 +298,10 @@ FUNC main
       regi 0 1
    endif
 
-   get_playerlocationX 3
+   get_playerPositionX 3
 
-   call update_direction
-   call increment_shot_timer
+   call updateDirection
+   call incrementShotTimer
 
    # if it's time to shoot, shoot and reset the timer
    if_gtef 0 1
@@ -311,29 +311,29 @@ FUNC main
 
 RET
 
-FUNC update_direction
+FUNC updateDirection
 
-   get_enemylocationX 4
+   get_positionX 4
 
    if_ltf 3 4
       # player is to the left of the enemy
-      regi 1 0   # face left
+      regi 1 0   # face left (Direction::Left is 0)
    else
       # player is to the right (or on the same coordinate) of the enemy
-      regi 1 1   # face right
+      regi 1 4   # face right (Direction::Right is 4)
    endif
 
-   set_enemydirection 1
+   set_direction 1
 
 RET
 
-FUNC increment_shot_timer
-   get_frameseconds 2
+FUNC incrementShotTimer
+   get_frameSeconds 2
    addf 0 2 0
 RET
 ```
 
-_(note that I made up the commands `get_frameseconds`, `get_playerlocationX`, `get_enemylocationX`, `set_enemydirection` and `shoot` just for this example, but they're very close to what real getters and setters will look like. I also made up the fact that 0 is "left" and 1 is "right".)_
+_(note that I made up the `shoot` command just for this example)_
 
 #### What's It Do?
 
