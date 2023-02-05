@@ -260,7 +260,7 @@ RET
 
 #### Getters And Setters
 
-These commands are the meat of `Behavior` classes, such as `EntityBehavior`. They allow MBC Assembly code to access actual game data and sent commands to update that data as necessary. A full list of getters and setters can be found in `MbcAsmDefines.h`, but here are a few examples of things you can access/update:
+These commands are the meat of `Behavior` classes, such as `EntityBehavior`. They allow MBC Assembly code to access actual game data and send commands to update that data as necessary. A full list of getters and setters can be found in `MbcAsmDefines.h`, but here are a few examples of things you can access/update:
 
 ```
 FUNC main
