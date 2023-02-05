@@ -76,8 +76,8 @@ Example of valid code:
 # describe the code here
 #########################
 
-FUNC main # entry point
-   ADDI 0 1 2 # add register 0 to register 1, store result in register 2
+FUNC main   # entry point
+   ADDI 0 1 2   # add register 0 to register 1, store result in register 2
 RET
 
 # this can just be done in-line, no need for a whole function
@@ -172,14 +172,14 @@ FUNC main
       ADDF 0 1 3
    ENDWHILE
 
-   BREAK  # break is outside of loop
+   BREAK   # break is outside of loop
 RET
 ```
 
 ```
 FUNC main
    WHILE_LTF 0 1
-      WHILE_LTF 1 2  # no corresponding ENDWHILE
+      WHILE_LTF 1 2   # no corresponding ENDWHILE
          ADDF 0 1 1
    ENDWHILE
 RET
@@ -191,7 +191,7 @@ FUNC main
       WHILE_LTF 1 2
          ADDF 0 1 2
    ELSE
-      ENDWHILE  # this is in the wrong place
+      ENDWHILE   # this is in the wrong place
       ADDF 1 0 1
    ENDIF
 RET
@@ -221,11 +221,11 @@ MBC Assembly's register commands are very simple. `REG` will place a number in t
 
 ```
 FUNC main
-   REGI 7 3   # puts the number 3 into the 7th slot of the int register
-   REGF 0 3.2 # puts the number 3.2 into the 0th slot of the float register
+   REGI 7 3     # puts the number 3 into the 7th slot of the int register
+   REGF 0 3.2   # puts the number 3.2 into the 0th slot of the float register
 
-   CLEARIREG  # resets all the slots of the int register to zero
-   CLEARFREG  # resets all the slots of the float register to zero
+   CLEARIREG   # resets all the slots of the int register to zero
+   CLEARFREG   # resets all the slots of the float register to zero
 RET
 ```
 
@@ -251,10 +251,10 @@ Some examples:
 ```
 FUNC main
    # number order is: <command> <left number> <right number> <result index>
-   SUBF 1 2 3  # (float register 3) = (float register 1) - (float register 2)
-   DIVI 4 5 6  # (int register 6) = (int register 4) / (int register 5)
+   SUBF 1 2 3   # (float register 3) = (float register 1) - (float register 2)
+   DIVI 4 5 6   # (int register 6) = (int register 4) / (int register 5)
 
-   ABSF 6 8  # (float register 8) = absolute_value( float register 6 )
+   ABSF 6 8   # (float register 8) = absolute_value( float register 6 )
 RET
 ```
 
@@ -356,8 +356,8 @@ Here's what this is doing on every call to `MbcVirtualMachine::Tick()`:
    - We can tell if it's the first time by checking if the int register slot 0 has a value of 0, then setting it to 1 to indicate it's not the first time running.
    - Float register slot 1 is where we store how many seconds to wait before shooting, so we set its value to 2.
 - Get the player's X location and store it in float register 3.
-- Call the `update_direction` function, which gets the enemy's location and compares it to the player, then faces whichever direction the player is location at.
-   - Note that `set_enemydirection 1` means "set the enemy's direction to whatever is stored in int register slot 1", it does NOT mean "set the enemy's direction to 1", this can be confusing.
+- Call the `updateDirection` function, which gets the enemy's location and compares it to the player, then faces whichever direction the player is location at.
+   - Note that `set_direction 1` means "set the enemy's direction to whatever is stored in int register slot 1", it does NOT mean "set the enemy's direction to 1", this can be confusing.
 - Get the number of seconds elapsed over the last frame and store it in float register slot 2.
 - Increment our counter by adding the current total elapsed time to the last frame's elapsed time.
 - Check if the total elapsed time is over 2 seconds. If it is, shoot, and then reset our elapsed time counter.
@@ -374,7 +374,7 @@ If we did everything correctly, this code should compile down to 27 MBC instruct
 
 - Even though assembly is tough, it's not nearly as tough as writing MBC by hand.
 - Having a compiler with error handling makes it much easier to avoid bad bytecode.
-- Compilation can be totally abstracted away from the game, so all the bytecode can be pre-compiled and stored in files to be loaded at runtime.
+- Compilation is done before runtime, so all the bytecode is can be stored in files and loaded very quickly.
 
 ### Downsides
 
