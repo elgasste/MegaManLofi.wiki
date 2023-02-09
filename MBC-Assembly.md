@@ -346,8 +346,6 @@ FUNC incrementShotTimer
 RET
 ```
 
-_(note that I made up the `shoot` command just for this example)_
-
 #### What's It Do?
 
 Here's what this is doing on every call to `MbcVirtualMachine::Tick()`:
