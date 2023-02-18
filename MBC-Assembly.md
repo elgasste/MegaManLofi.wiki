@@ -354,8 +354,8 @@ Here's what this is doing on every call to `MbcVirtualMachine::Tick()`:
    - We can tell if it's the first run by comparing int register slot 0 to slot 1 (both will be 0 initially), and if it is the first run, setting slot 1's value to 1.
    - Float register slot 1 is where we store how many seconds to wait before shooting, so we set its value to 2.
 - Get the player's X location and store it in float register 3.
-- Call the `updateDirection` function, which gets the enemy's location and compares it to the player, then faces whichever direction the player is location at.
-   - Note that `set_direction 1` means "set the enemy's direction to whatever is stored in int register slot 1", it does NOT mean "set the enemy's direction to 1", this can be confusing.
+- Call the `updateDirection` function, which gets the enemy's location and compares it to the player, then faces whichever direction the player is located.
+   - Note that `set_direction 1` means "set the enemy's direction to whatever is stored in int register slot 1", it does NOT mean "set the enemy's direction to 1", this can be confusing. Assembly is great.
 - Get the number of seconds elapsed over the last frame and store it in float register slot 2.
 - Increment our counter by adding the current total elapsed time to the last frame's elapsed time.
 - Check if the total elapsed time is over 2 seconds. If it is, shoot, and then reset our elapsed time counter.
