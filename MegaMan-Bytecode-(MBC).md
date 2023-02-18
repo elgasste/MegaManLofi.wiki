@@ -2,7 +2,7 @@
 
 MegaMan Bytecode (or "MBC") is an intermediate language intended to define certain AI aspects, such as enemy behavior. Rather than hard-code the game's AI, it's more dynamic to store it as data that can be consumed at runtime, so it can be changed without having to re-compile the game. It also allows for a wide range of AI mannerisms with only minor updates to the source code (such as allowing certain data to be accessed by an MBC script).
 
-As the name suggests, MBC is simply a series of bytes (specifically `unsigned int`s) representing instructions, that are fed into an `MbcVirtualMachine` that executes the instructions until it either reaches the end of the bytestream or reads a "stop" instruction. The VM will run the bytestream once on every frame via the `Tick()` method.
+As the name suggests, MBC is simply a series of bytes (specifically `int`s) representing instructions, that are fed into an `MbcVirtualMachine` that executes the instructions until it either reaches the end of the bytestream or reads a "stop" instruction. The VM will run the bytestream once on every frame via the `Tick()` method.
 
 An `MbcVirtualMachine` contains two arrays of data known as "registers", one being a `float` array and the other an `int` array. These registers keep their values between `Tick()` calls, so you can think of them as a virtual memory of sorts. The size of these registers can be altered by changing the value of `MBC_REGISTERS`.
 
@@ -10,7 +10,7 @@ An `MbcVirtualMachine` contains two arrays of data known as "registers", one bei
 
 ### Structure
 
-A single instruction in MBC is stored in an `mbc_instruction` value, which is simply a `typedef unsigned int`. This means one instruction has 32 bits of data, which are arranged as such:
+A single instruction in MBC is stored in an `mbc_instruction` value, which is simply a `typedef int`. This means one instruction has 32 bits of data, which are arranged as such:
 
 ```
  8 bits    6 bits  6 bits  6 bits  6 bits
