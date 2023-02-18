@@ -73,21 +73,19 @@ MBC Assembly comments, just like regular assembly, must begin with a `#`. Anythi
 Example of valid code:
 
 ```
-#########################
-# describe the code here
-#########################
+##############################
+# code description goes here
+##############################
 
 FUNC main   # entry point
    ADDI 0 1 2   # add register 0 to register 1, store result in register 2
 RET
 
-# this can just be done in-line, no need for a whole function
+# as always, comments can be used to temporarily disable functions
 #FUNC add_numbers
 #   ADDI 0 1 2
 #RET
 ```
-
-As in any language, comments are useful not only for describing code, but also commenting out anything not being used.
 
 #### Conditional Commands
 
