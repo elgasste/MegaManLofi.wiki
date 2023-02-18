@@ -22,12 +22,13 @@ The 8 left-most bits of the instruction are the "command", and the bits to the r
 
 ### Special Cases
 
-There are two special cases to how an `mbc_instruction` is interpreted, both of which have to do with `REG` instructions:
+There are some special cases as to how an `mbc_instruction` is interpreted, depending on whether the instruction needs an argument larger than 6 bits:
 
-1) When an `MbcVirtualMachine` encounters a `REGI` instruction, it will interpret the next `mbc_instruction` in the bytestream as an `int`, and store its value in the designated `int` register.
-2) When an `MbcVirtualMachine` encounters a `REGF` instruction, it will `memcpy` the next `mbc_instruction` in the bystream to a `float`, and store its value in the designated `float` register.
+1) `REGI` and `REGF` instructions expect the next instruction in the bytestream to be an `int` or a `float` respectively, which will be stored in a register.
+2) `GOTO` and `SUBR` instructions expect the next instruction in the bytestream to be an `int`, which will be interpreted as the position in the bytestream to jump to.
+3) Branch instructions (`BR_EQF`, `BR_LTI`, etc) expect the next instruction in the bytestream to be an `int`, which will be interpreted as the position in the bytestream to jump to if the condition is false.
 
-This is a bit hacky, but I didn't want to double the size of an instruction just to be able to use `int` and `float` as args, so this method is sort of a compromise.
+This is a bit hacky, I know, but some arguments simply have to be larger than 6 bits. I considered making instructions 8 bytes instead of 4, but it felt like a waste of memory. This is kind of a compromise.
 
 ### Example
 
