@@ -364,7 +364,7 @@ All in all, this basically says "our enemy should face toward the player and sho
 
 #### Compilation
 
-If we did everything correctly, this code should compile down to 27 MBC instructions (it would be 26 if the "main" function was at the top), meaning this enemy's AI will be entirely encapsulated in only 108 bytes of memory.
+If we did everything correctly, this code should compile down to 37 MBC instructions (it would be 35 if the "main" function was at the top), meaning this enemy's AI will be entirely encapsulated in only 148 bytes of memory.
 
 ## Upsides, Downsides and Takeaways
 
@@ -373,6 +373,7 @@ If we did everything correctly, this code should compile down to 27 MBC instruct
 - Even though assembly is tough, it's not nearly as tough as writing MBC by hand.
 - Having a compiler with error handling makes it much easier to avoid bad bytecode.
 - Compilation is done before runtime, so all the bytecode is can be stored in files and loaded very quickly.
+   - NOTE: compilation actually is done at runtime at the moment, but only because I haven't set up a game data file structure yet.
 
 ### Downsides
 
