@@ -294,8 +294,9 @@ Just for fun, here's a sample enemy behavior that might be close to something yo
 # [4] : enemy's X location
 #
 # Int Registers:
-# [0] : first run indicator (0 means first run, non-zero means subsequent run)
-# [1] : the direction the enemy is facing (0 = left, 1 = right)
+# [0] : first run value (if it matches int register 1, this is the first run)
+# [1] : first run checker (set to 1 after first run)
+# [2] : the direction the enemy is facing (0 = left, 1 = right)
 ##################################################################################
 
 FUNC init
@@ -305,9 +306,9 @@ RET
 FUNC main
 
    # if it's our first run, initialize stuff
-   if_eqi 0 0
+   if_eqi 0 1
       call init
-      regi 0 1
+      regi 1 1
    endif
 
    get_playerPositionX 3
@@ -329,13 +330,13 @@ FUNC updateDirection
 
    if_ltf 3 4
       # player is to the left of the enemy
-      regi 1 0   # face left (Direction::Left is 0)
+      regi 2 0   # face left (Direction::Left is 0)
    else
       # player is to the right (or on the same coordinate) of the enemy
-      regi 1 4   # face right (Direction::Right is 4)
+      regi 2 4   # face right (Direction::Right is 4)
    endif
 
-   set_direction 1
+   set_direction 2
 
 RET
 
