@@ -351,7 +351,7 @@ RET
 Here's what this is doing on every call to `MbcVirtualMachine::Tick()`:
 
 - If we haven't run this script yet, initialize the shot timer.
-   - We can tell if it's the first time by checking if the int register slot 0 has a value of 0, then setting it to 1 to indicate it's not the first time running.
+   - We can tell if it's the first run by comparing int register slot 0 to slot 1 (both will be 0 initially), and if it is the first run, setting slot 1's value to 1.
    - Float register slot 1 is where we store how many seconds to wait before shooting, so we set its value to 2.
 - Get the player's X location and store it in float register 3.
 - Call the `updateDirection` function, which gets the enemy's location and compares it to the player, then faces whichever direction the player is location at.
