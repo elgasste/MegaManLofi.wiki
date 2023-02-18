@@ -10,6 +10,7 @@ When I say "human-readable", take it with a grain of salt, because in the end it
 
 MBC Assembly is line-based, meaning you write the code in a text file where each line is one command. The following rules apply for each line:
 
+- Multiple commands on a single line are not allowed
 - Blank lines are allowed
 - Lines that contain only comments are allowed
 - Commands may contain any number of spaces or tabs between tokens
