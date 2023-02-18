@@ -276,7 +276,7 @@ RET
 
 ## Compilation
 
-Once your code is ready to go, it's as simple as calling `MbcAsmCompiler::Compile()`. The compiler should detect and syntax errors and throw an `std::exception` with a message explaining what went wrong, as well as the problematic line (if available). If compilation is successful, you'll receive a `std::vector<mbc_instruction>`, which is a bytestream that can be fed directly into an `MbcVirtualMachine`!
+Once your code is ready to go, it's as simple as calling `MbcAsmCompiler::Compile()`. The compiler should detect any syntax errors and throw an `std::exception` with a message explaining what went wrong, as well as the problematic line (if available). If compilation is successful, you'll receive a `std::vector<mbc_instruction>`, which is a bytestream that can be fed directly into an `MbcVirtualMachine`!
 
 ## Sample Behavior
 
