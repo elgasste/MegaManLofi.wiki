@@ -2,13 +2,13 @@
 
 This is the full instruction set for MBC Assembly, including all register, program flow, math, conditional, loop, getter, setter, and do-er commands. Jump to specific sections here:
 
-- Register Commands
-- Math Commands
-- Conditional Commands
-- Loop Commands
-- Getter Commands
-- Setter Commands
-- Do-er Commands
+- [Register Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#register-commands)
+- [Math Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#math-commands)
+- [Conditional Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#conditional-commands)
+- [Loop Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#loop-commands)
+- [Getter Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#getter-commands)
+- [Setter Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#setter-commands)
+- [Do-er Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#do-er-commands)
 
 ## Register Commands
 
