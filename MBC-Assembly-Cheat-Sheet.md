@@ -4,6 +4,7 @@ This is the full instruction set for MBC Assembly, including all register, progr
 
 - [Register Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#register-commands)
 - [Math Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#math-commands)
+- [Program Flow Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#program-flow-commands)
 - [Conditional Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#conditional-commands)
 - [Loop Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#loop-commands)
 - [Getter Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#getter-commands)
@@ -33,6 +34,11 @@ This is the full instruction set for MBC Assembly, including all register, progr
 | `MULI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number<br>`arg2`: int register index to store the result | Multiplies two ints and stores the result based on the specified int register slots |
 | `DIVI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number<br>`arg2`: int register index to store the result | Divides two ints and stores the result based on the specified int register slots |
 | `ABSI` | `arg0`: int register index of target number<br>`arg2`: int register index to store the result | Calculates the absolute value of an int and stores the result based on the specified int register slots |
+
+## Program Flow Commands
+
+| Command | Args | Description |
+|---|---|---|
 
 ## Conditional Commands
 
