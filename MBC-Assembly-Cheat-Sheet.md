@@ -50,6 +50,16 @@ This is the full instruction set for MBC Assembly, including all register, progr
 |---|---|---|
 | `IF_EQF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Continues execution if the floats in the specified float slots are equal, and jumps to either `ELSE` or `ENDIF` otherwise. |
 | `IF_LTF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Continues execution if the float in the left float slot is less than the float in the right float slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
+| `IF_GTF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Continues execution if the float in the left float slot is greater than the float in the right float slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
+| `IF_LTEF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Continues execution if the float in the left float slot is less than or equal to the float in the right float slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
+| `IF_GTEF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Continues execution if the float in the left float slot is greater than or equal to the float in the right float slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
+| `IF_EQI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Continues execution if the floats in the specified float slots are equal, and jumps to either `ELSE` or `ENDIF` otherwise. |
+| `IF_LTI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Continues execution if the int in the left int slot is less than the int in the right int slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
+| `IF_GTI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Continues execution if the int in the left int slot is greater than the int in the right int slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
+| `IF_LTEI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Continues execution if the int in the left int slot is less than or equal to the int in the right int slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
+| `IF_GTEI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Continues execution if the int in the left int slot is greater than or equal to the int in the right int slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
+| `ELSE` | (none) | Optional, defines the start of an "else" block for a matching "if" |
+| `ENDIF` | (none) | Defines the end of an "if" block |
 
 ## Loop Commands
 
