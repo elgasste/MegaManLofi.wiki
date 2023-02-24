@@ -1,5 +1,7 @@
 # Overview
 
+TODO: show tables for Direction and MovementType enums
+
 This is the full instruction set for MBC Assembly, including all register, program flow, math, conditional, loop, getter, setter, and do-er commands. Jump to specific sections here:
 
 - [Register Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#register-commands)
@@ -75,9 +77,28 @@ This is the full instruction set for MBC Assembly, including all register, progr
 | `WHILE_GTI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Repeats execution of a block of code as long as the int in the left int register slot is greater than the int in the right int register slot |
 | `WHILE_LTEI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Repeats execution of a block of code as long as the int in the left int register slot is less than or equal to the int in the right int register slot |
 | `WHILE_GTEI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Repeats execution of a block of code as long as the int in the left int register slot is greater than or equal to the int in the right int -register slot |
+| `BREAK` | (none) | Breaks out of the current loop block |
+| `ENDWHILE` | (none) | Defines the end of a "while" block |
 
 ## Getter Commands
 
+TODO
+
 ## Setter Commands
 
+TODO: provide link to direction enum table whenever "direction" is mentioned
+
+| Command | Args | Description |
+|---|---|---|
+| `SET_VELOCITYX` | `arg0`: float register index of the velocity value | Sets the Entity's X-velocity to the value in the specified float register slot |
+| `SET_VELOCITYY` | `arg0`: float register index of the velocity value | Sets the Entity's Y-velocity to the value in the specified float register slot |
+| `SET_DIRECTION` | `arg0`: int register index of the direction value | Sets the Entity's direction to the value in the specified int register slot |
+
 ## Do-er Commands
+
+TODO: provide link to direction enum table whenever "direction" is mentioned
+
+| Command | Args | Description |
+|---|---|---|
+| `SHOOT` | (none) | Shoots in the direction the Entity is currently facing |
+| `SHOOTTARGET` | `arg0`: float register index of the target's X-coordinate<br>`arg1`: float register index of the target's Y-coordinate | Shoots at a specific target's X and Y-coordinates from the specified float register slots
