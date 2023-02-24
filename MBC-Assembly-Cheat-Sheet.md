@@ -39,8 +39,17 @@ This is the full instruction set for MBC Assembly, including all register, progr
 
 | Command | Args | Description |
 |---|---|---|
+| `FUNC` | `arg0`: function name (case-insensitive, spaces not allowed) | Defines the starting point of a function |
+| `RET` | (none) | Returns from the current function |
+| `CALL` | `arg0`: function name to call (case-insensitive) | Calls the specified function |
+| `STOP` | (none) | Stops execution of the script |
 
 ## Conditional Commands
+
+| Command | Args | Description |
+|---|---|---|
+| `IF_EQF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Continues execution if the floats in the specified float slots are equal, and jumps to either `ELSE` or `ENDIF` otherwise. |
+| `IF_LTF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Continues execution if the float in the left float slot is less than the float in the right float slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
 
 ## Loop Commands
 
