@@ -13,6 +13,9 @@ This is the full instruction set for MBC Assembly, including all register, progr
 ## Register Commands
 
 | Command | Args | Description |
+|---|---|---|
+| REGF | | |
+| REGI | | |
 
 ## Math Commands
 
