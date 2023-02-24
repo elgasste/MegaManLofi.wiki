@@ -23,16 +23,16 @@ This is the full instruction set for MBC Assembly, including all register, progr
 
 | Command | Args | Description |
 |---|---|---|
-| `ADDF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number<br>`arg2`: float register index to store the result | Subtracts two numbers in the float register and stores the result in the specified float register slot |
-| `SUBF` | | |
-| `MULF` | | |
-| `DIVF` | | |
-| `ABSF` | | |
-| `ADDI` | | |
-| `SUBI` | | |
-| `MULI` | | |
-| `DIVI` | | |
-| `ABSI` | | |
+| `ADDF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number<br>`arg2`: float register index to store the result | Adds two floats and stores the result based on the specified float register slots |
+| `SUBF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number<br>`arg2`: float register index to store the result | Subtracts two floats and stores the result based on the specified float register slots |
+| `MULF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number<br>`arg2`: float register index to store the result | Multiplies two floats and stores the result based on the specified float register slots |
+| `DIVF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number<br>`arg2`: float register index to store the result | Divides two floats and stores the result based on the specified float register slots |
+| `ABSF` | `arg0`: float register index of target number<br>`arg2`: float register index to store the result | Calculates the absolute value of a float and stores the result based on the specified float register slots |
+| `ADDI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number<br>`arg2`: int register index to store the result | Adds two ints and stores the result based on the specified int register slots |
+| `SUBI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number<br>`arg2`: int register index to store the result | Subtracts two ints and stores the result based on the specified int register slots |
+| `MULI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number<br>`arg2`: int register index to store the result | Multiplies two ints and stores the result based on the specified int register slots |
+| `DIVI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number<br>`arg2`: int register index to store the result | Divides two ints and stores the result based on the specified int register slots |
+| `ABSI` | `arg0`: int register index of target number<br>`arg2`: int register index to store the result | Calculates the absolute value of an int and stores the result based on the specified int register slots |
 
 ## Conditional Commands
 
