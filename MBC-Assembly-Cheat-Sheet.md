@@ -63,6 +63,19 @@ This is the full instruction set for MBC Assembly, including all register, progr
 
 ## Loop Commands
 
+| Command | Args | Description |
+|---|---|---|
+| `WHILE_EQF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Repeats execution of a block of code as long as the floats in the specified float register slots are equal |
+| `WHILE_LTF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Repeats execution of a block of code as long as the float in the left float register slot is less than the float in the right float register slot |
+| `WHILE_GTF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Repeats execution of a block of code as long as the float in the left float register slot is greater than the float in the right float register slot |
+| `WHILE_LTEF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Repeats execution of a block of code as long as the float in the left float register slot is less than or equal to the float in the right float register slot |
+| `WHILE_GTEF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Repeats execution of a block of code as long as the float in the left float register slot is greater than or equal to the float in the right float register slot |
+| `WHILE_EQI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Repeats execution of a block of code as long as the ints in the specified int register slots are equal |
+| `WHILE_LTI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Repeats execution of a block of code as long as the int in the left int register slot is less than the int in the right int register slot |
+| `WHILE_GTI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Repeats execution of a block of code as long as the int in the left int register slot is greater than the int in the right int register slot |
+| `WHILE_LTEI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Repeats execution of a block of code as long as the int in the left int register slot is less than or equal to the int in the right int register slot |
+| `WHILE_GTEI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Repeats execution of a block of code as long as the int in the left int register slot is greater than or equal to the int in the right int -register slot |
+
 ## Getter Commands
 
 ## Setter Commands
