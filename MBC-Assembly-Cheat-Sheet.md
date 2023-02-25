@@ -1,8 +1,10 @@
 # Overview
 
-TODO: show tables for Direction and MovementType enums
+This is the full instruction set for MBC Assembly, including all register, program flow, math, conditional, loop, getter, setter, and do-er commands. It also includes a reference sheet to look up values for enums.
 
-This is the full instruction set for MBC Assembly, including all register, program flow, math, conditional, loop, getter, setter, and do-er commands. Jump to specific sections here:
+Jump to specific sections here:
+
+### Commands
 
 - [Register Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#register-commands)
 - [Math Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#math-commands)
@@ -12,6 +14,12 @@ This is the full instruction set for MBC Assembly, including all register, progr
 - [Getter Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#getter-commands)
 - [Setter Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#setter-commands)
 - [Do-er Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#do-er-commands)
+
+### References
+
+- [Enum Values](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#enum-values)
+
+# Commands
 
 ## Register Commands
 
@@ -102,3 +110,7 @@ TODO: provide link to direction enum table whenever "direction" is mentioned
 |---|---|---|
 | `SHOOT` | (none) | Shoots in the direction the Entity is currently facing |
 | `SHOOTTARGET` | `arg0`: float register index of the target's X-coordinate<br>`arg1`: float register index of the target's Y-coordinate | Shoots at a specific target's X and Y-coordinates from the specified float register slots
+
+# References
+
+## Enum Values
