@@ -4,3 +4,4 @@ A good chunk of this repo's basics can be found in the [ConsoleGame wiki](https:
 
 - [MegaMan Bytecode (MBC)](https://github.com/elgasste/MegaManLofi/wiki/MegaMan-Bytecode-(MBC))
 - [MBC Assembly](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly)
+- [MBC Assembly Cheat Sheet](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet)
