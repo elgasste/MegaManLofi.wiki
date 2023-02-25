@@ -94,21 +94,17 @@ TODO
 
 ## Setter Commands
 
-TODO: provide link to direction enum table whenever "direction" is mentioned
-
 | Command | Args | Description |
 |---|---|---|
 | `SET_VELOCITYX` | `arg0`: float register index of the velocity value | Sets the Entity's X-velocity to the value in the specified float register slot |
 | `SET_VELOCITYY` | `arg0`: float register index of the velocity value | Sets the Entity's Y-velocity to the value in the specified float register slot |
-| `SET_DIRECTION` | `arg0`: int register index of the direction value | Sets the Entity's direction to the value in the specified int register slot |
+| `SET_DIRECTION` | `arg0`: int register index of the [direction](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#enum-values) value | Sets the Entity's [direction](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#enum-values) to the value in the specified int register slot |
 
 ## Do-er Commands
 
-TODO: provide link to direction enum table whenever "direction" is mentioned
-
 | Command | Args | Description |
 |---|---|---|
-| `SHOOT` | (none) | Shoots in the direction the Entity is currently facing |
+| `SHOOT` | (none) | Shoots in the [direction](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#enum-values) the Entity is currently facing |
 | `SHOOTTARGET` | `arg0`: float register index of the target's X-coordinate<br>`arg1`: float register index of the target's Y-coordinate | Shoots at a specific target's X and Y-coordinates from the specified float register slots
 
 # References
