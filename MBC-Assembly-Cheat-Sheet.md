@@ -113,8 +113,9 @@ TODO: provide link to direction enum table whenever "direction" is mentioned
 
 # References
 
+## Enum Values
+
 | Enum | Values |
 |---|---|
 | `Direction` | `0` : Left<br>`1` : Up-Left<br>`2` : Up<br>`3` : Up-Right<br>`4` : Right<br>`5` : Down-Right<br>`6` : Down<br>`7` : Down-Left |
-
-## Enum Values
+| `MovementType` | `0` : Standing<br>`1` : Walking<br>`2` : Airborne<br>`3` : Knocked Back
