@@ -15,6 +15,7 @@ Jump to specific sections here:
    - [Subject Entity](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#subject-entity)
    - [Player Entity](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#player-entity)
    - [Arena Entities](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#arena-entities)
+   - [Other](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#other)
 - [Setter Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#setter-commands)
 - [Do-er Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#do-er-commands)
 
@@ -177,5 +178,6 @@ TODO: link "direction"s to the enum table (and also "movement type" and "entity 
 
 | Enum | Values |
 |---|---|
-| `Direction` | `0` : Left<br>`1` : Up-Left<br>`2` : Up<br>`3` : Up-Right<br>`4` : Right<br>`5` : Down-Right<br>`6` : Down<br>`7` : Down-Left |
-| `MovementType` | `0` : Standing<br>`1` : Walking<br>`2` : Airborne<br>`3` : Knocked Back
+| `Direction` | `0`: Left<br>`1` : Up-Left<br>`2` : Up<br>`3` : Up-Right<br>`4` : Right<br>`5` : Down-Right<br>`6` : Down<br>`7` : Down-Left |
+| `MovementType` | `0`: Standing<br>`1` : Walking<br>`2` : Airborne<br>`3` : Knocked Back |
+| `EntityType` | `0`: Player<br>`1`: Enemy<br>`2`: Item<br>`3`: Projectile |
