@@ -12,6 +12,9 @@ Jump to specific sections here:
 - [Conditional Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#conditional-commands)
 - [Loop Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#loop-commands)
 - [Getter Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#getter-commands)
+   - [Subject Entity](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#subject-entity)
+   - [Player Entity](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#player-entity)
+   - [Arena Entities](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#arena-entities)
 - [Setter Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#setter-commands)
 - [Do-er Commands](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#do-er-commands)
 
