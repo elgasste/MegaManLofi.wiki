@@ -94,8 +94,6 @@ Jump to specific sections here:
 
 ## Getter Commands
 
-TODO: link "direction"s to the enum table (and also "movement type" and "entity type")
-
 ### Subject Entity
 
 | Command | Args | Description |
@@ -104,10 +102,10 @@ TODO: link "direction"s to the enum table (and also "movement type" and "entity 
 | `GET_POSITIONTOP` | `arg0`: float register index | Gets the top Arena position of the entity and stores it in the specified float register slot |
 | `GET_VELOCITYX` | `arg0`: float register index | Gets the entity's X velocity and stores it in the specified float register slot |
 | `GET_VELOCITYY` | `arg0`: float register index | Gets the entity's Y velocity and stores it in the specified float register slot |
-| `GET_DIRECTION` | `arg0`: int register index | Gets the entity's direction and stores it in the specified int register slot |
+| `GET_DIRECTION` | `arg0`: int register index | Gets the entity's [direction](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#enum-values) and stores it in the specified int register slot |
 | `GET_HEALTH` | `arg0`: int register index | Gets the entity's health and stores it in the specified int register slot |
 | `GET_MAXHEALTH` | `arg0`: int register index | Gets the entity's maximum health and stores it in the specified int register slot |
-| `GET_MOVEMENTTYPE` | `arg0`: int register index | Gets the entity's movement type and stores it in the specified int register slot |
+| `GET_MOVEMENTTYPE` | `arg0`: int register index | Gets the entity's [movement type](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#enum-values) and stores it in the specified int register slot |
 | `GET_ISINVULNERABLE` | `arg0`: int register index | Gets the  entity's invulnerability status and stores it in the specified int register slot (1 = invulnerable, 0 = not invulnerable) |
 | `GET_ISKNOCKEDBACK` | `arg0`: int register index | Gets the entity's knocked-back status and stores it in the specified int register slot (1 = knocked back, 0 = not knocked back) |
 | `GET_KNOCKBACKSECONDS` | `arg0`: float register index | Gets the total number of seconds the entity stays in knocked-back status and stores it in the specified float register slot |
@@ -121,10 +119,10 @@ TODO: link "direction"s to the enum table (and also "movement type" and "entity 
 | `GET_PLAYERPOSITIONTOP` | `arg0`: float register index | Gets the top Arena position of the player entity and stores it in the specified float register slot |
 | `GET_PLAYERVELOCITYX` | `arg0`: float register index | Gets the player entity's X velocity and stores it in the specified float register slot |
 | `GET_PLAYERVELOCITYY` | `arg0`: float register index | Gets the player entity's Y velocity and stores it in the specified float register slot |
-| `GET_PLAYERDIRECTION` | `arg0`: int register index | Gets the player entity's direction and stores it in the specified int register slot |
+| `GET_PLAYERDIRECTION` | `arg0`: int register index | Gets the player entity's [direction](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#enum-values) and stores it in the specified int register slot |
 | `GET_PLAYERHEALTH` | `arg0`: int register index | Gets the player entity's health and stores it in the specified int register slot |
 | `GET_PLAYERMAXHEALTH` | `arg0`: int register index | Gets the player entity's maximum health and stores it in the specified int register slot |
-| `GET_PLAYERMOVEMENTTYPE` | `arg0`: int register index | Gets the player entity's movement type and stores it in the specified int register slot |
+| `GET_PLAYERMOVEMENTTYPE` | `arg0`: int register index | Gets the player entity's [movement type](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#enum-values) and stores it in the specified int register slot |
 | `GET_PLAYERISINVULNERABLE` | `arg0`: int register index | Gets the player entity's invulnerability status and stores it in the specified int register slot (1 = invulnerable, 0 = not invulnerable) |
 | `GET_PLAYERISKNOCKEDBACK` | `arg0`: int register index | Gets the player entity's knocked-back status and stores it in the specified int register slot (1 = knocked back, 0 = not knocked back) |
 | `GET_PLAYERKNOCKBACKSECONDS` | `arg0`: float register index | Gets the total number of seconds the player entity stays in knocked-back status and stores it in the specified float register slot |
@@ -135,12 +133,12 @@ TODO: link "direction"s to the enum table (and also "movement type" and "entity 
 | Command | Args | Description |
 |---|---|---|
 | `GET_ARENAENTITYCOUNT` | `arg0`: int register index | Gets the total number of entities in the Arena and stores it in the specified int register slot |
-| `GET_ARENAENTITYTYPE` | `arg0`: int register index of Arena entity<br>`arg1`: int register index | Gets the type the arena entity at the specified int register slot and stores it in the specified int register slot |
+| `GET_ARENAENTITYTYPE` | `arg0`: int register index of Arena entity<br>`arg1`: int register index | Gets the [EntityType](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#enum-values) of the Arena entity at the specified int register slot and stores it in the specified int register slot |
 | `GET_ARENAENTITYPOSITIONLEFT` | `arg0`: int register index of Arena entity<br>`arg1`: float register index | Gets the left Arena position of the arena entity at the specified int register slot and stores it in the specified float register slot |
 | `GET_ARENAENTITYPOSITIONTOP` | `arg0`: int register index of Arena entity<br>`arg1`: float register index | Gets the top Arena position of the arena entity at the specified int register slot and stores it in the specified float register slot |
 | `GET_ARENAENTITYVELOCITYX` | `arg0`: int register index of Arena entity<br>`arg1`: float register index | Gets the Arena entity at the specified int register slot's X velocity and stores it in the specified float register slot |
 | `GET_ARENAENTITYVELOCITYY` | `arg0`: int register index of Arena entity<br>`arg1`: float register index | Gets the Arena entity at the specified int register slot's Y velocity and stores it in the specified float register slot |
-| `GET_ARENAENTITYDIRECTION` | `arg0`: int register index of Arena entity<br>`arg1`: int register index | Gets the Arena entity at the specified int register slot's direction and stores it in the specified int register slot |
+| `GET_ARENAENTITYDIRECTION` | `arg0`: int register index of Arena entity<br>`arg1`: int register index | Gets the Arena entity at the specified int register slot's [direction](https://github.com/elgasste/MegaManLofi/wiki/MBC-Assembly-Cheat-Sheet#enum-values) and stores it in the specified int register slot |
 | `GET_ARENAENTITYHEALTH` | `arg0`: int register index of Arena entity<br>`arg1`: int register index | Gets the Arena entity at the specified int register slot's health and stores it in the specified int register slot |
 | `GET_ARENAENTITYMAXHEALTH` | `arg0`: int register index of Arena entity<br>`arg1`: int register index | Gets the Arena entity at the specified int register slot's maximum health and stores it in the specified int register slot |
 | `GET_ARENAENTITYMOVEMENTTYPE` | `arg0`: int register index of Arena entity<br>`arg1`: int register index | Gets the Arena entity at the specified int register slot's movement type and stores it in the specified int register slot |
