@@ -151,6 +151,7 @@ TODO: link "direction"s to the enum table (and also "movement type" and "entity 
 | Command | Args | Description |
 |---|---|---|
 | `GET_FRAMESECONDS` | `arg0`: float register index | Gets the number of seconds that elapsed since the last frame and stores it in the specified float register slot |
+| `GET_RANDOM` | `arg0`: int register index of minimum number<br>`arg1`: int register index of maximum number<br>`arg2`: int register index to store result | Gets a random number within the specified range (inclusive) and stores the result in the specified int register slot |
 
 ## Setter Commands
 
