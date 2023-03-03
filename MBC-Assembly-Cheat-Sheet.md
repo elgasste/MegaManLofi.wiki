@@ -90,7 +90,23 @@ Jump to specific sections here:
 
 ## Getter Commands
 
-TODO
+TODO: link "direction"s to the enum table (and also "movement type")
+
+| Command | Args | Description |
+|---|---|---|
+| `GET_FRAMESECONDS` | 'arg0': float register index | Gets the number of seconds that elapsed since the last frame and stores it in the specified float register slot |
+| `GET_PLAYERPOSITIONLEFT` | 'arg0': float register index | Gets the left Arena position of the player entity and stores it in the specified float register slot |
+| `GET_PLAYERPOSITIONTOP` | 'arg0': float register index | Gets the top Arena position of the player entity and stores it in the specified float register slot |
+| `GET_PLAYERVELOCITYX` | 'arg0': float register index | Gets the player entity's X velocity and stores it in the specified float register slot |
+| `GET_PLAYERVELOCITYY` | 'arg0': float register index | Gets the player entity's Y velocity and stores it in the specified float register slot |
+| `GET_PLAYERDIRECTION` | 'arg0': int register index | Gets the player entity's direction and stores it in the specified int register slot |
+| `GET_PLAYERHEALTH` | 'arg0': int register index | Gets the player entity's health and stores it in the specified int register slot |
+| `GET_PLAYERMAXHEALTH` | 'arg0': int register index | Gets the player entity's maximum health and stores it in the specified int register slot |
+| `GET_PLAYERMOVEMENTTYPE` | 'arg0': int register index | Gets the player entity's movement type and stores it in the specified int register slot |
+| `GET_PLAYERISINVULNERABLE` | 'arg0': int register index | Gets the player entity's invulnerability status and stores it in the specified int register slot (1 = invulnerable, 0 = not invulnerable) |
+| `GET_PLAYERISKNOCKEDBACK` | 'arg0': int register index | Gets the player entity's knocked-back status and stores it in the specified int register slot (1 = knocked back, 0 = not knocked back) |
+| `GET_PLAYERKNOCKBACKSECONDS` | 'arg0': float register index | Gets the total number of seconds the player entity stays in knocked-back status and stores it in the specified float register slot |
+| `GET_PLAYERKNOCKBACKVELOCITY` | 'arg0': float register index | Gets the player entity's knock-back velocity and stores it in the specified float register slot |
 
 ## Setter Commands
 
