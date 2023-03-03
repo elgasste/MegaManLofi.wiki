@@ -94,6 +94,8 @@ TODO: link "direction"s to the enum table (and also "movement type" and "entity 
 
 ### Subject Entity
 
+| Command | Args | Description |
+|---|---|---|
 | `GET_POSITIONLEFT` | `arg0`: float register index | Gets the left Arena position of the entity and stores it in the specified float register slot |
 | `GET_POSITIONTOP` | `arg0`: float register index | Gets the top Arena position of the entity and stores it in the specified float register slot |
 | `GET_VELOCITYX` | `arg0`: float register index | Gets the entity's X velocity and stores it in the specified float register slot |
@@ -109,6 +111,8 @@ TODO: link "direction"s to the enum table (and also "movement type" and "entity 
 
 ### Player Entity
 
+| Command | Args | Description |
+|---|---|---|
 | `GET_PLAYERPOSITIONLEFT` | `arg0`: float register index | Gets the left Arena position of the player entity and stores it in the specified float register slot |
 | `GET_PLAYERPOSITIONTOP` | `arg0`: float register index | Gets the top Arena position of the player entity and stores it in the specified float register slot |
 | `GET_PLAYERVELOCITYX` | `arg0`: float register index | Gets the player entity's X velocity and stores it in the specified float register slot |
@@ -124,6 +128,8 @@ TODO: link "direction"s to the enum table (and also "movement type" and "entity 
 
 ### Arena Entities
 
+| Command | Args | Description |
+|---|---|---|
 | `GET_ARENAENTITYCOUNT` | `arg0`: int register index | Gets the total number of entities in the Arena and stores it in the specified int register slot |
 | `GET_ARENAENTITYTYPE` | `arg0`: int register index of Arena entity<br>`arg1`: int register index | Gets the type the arena entity at the specified int register slot and stores it in the specified int register slot |
 | `GET_ARENAENTITYPOSITIONLEFT` | `arg0`: int register index of Arena entity<br>`arg1`: float register index | Gets the left Arena position of the arena entity at the specified int register slot and stores it in the specified float register slot |
