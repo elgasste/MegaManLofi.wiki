@@ -33,6 +33,8 @@ Jump to specific sections here:
 | `REGI` | `arg0`: int register index to store the int value<br>`arg1`: int value to store | Sets an int register slot to the specified value |
 | `CLEARFREG` | (none) | Resets all float register slots to zero |
 | `CLEARIREG` | (none) | Resets all int register slots to zero |
+| `INCF` | `arg0`: float register index | Increments the contents of the specified float register slot by 1 |
+| `INCI` | `arg0`: int register index | Increments the contents of the specified int register slot by 1 |
 
 ## Math Commands
 
@@ -63,15 +65,21 @@ Jump to specific sections here:
 | Command | Args | Description |
 |---|---|---|
 | `IF_EQF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Continues execution if the floats in the specified float slots are equal, and jumps to either `ELSE` or `ENDIF` otherwise. |
+| `IF_NEQF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Continues execution if the floats in the specified float slots are not equal, and jumps to either `ELSE` or `ENDIF` otherwise. |
 | `IF_LTF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Continues execution if the float in the left float slot is less than the float in the right float slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
 | `IF_GTF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Continues execution if the float in the left float slot is greater than the float in the right float slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
 | `IF_LTEF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Continues execution if the float in the left float slot is less than or equal to the float in the right float slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
 | `IF_GTEF` | `arg0`: float register index of left number<br>`arg1`: float register index of right number | Continues execution if the float in the left float slot is greater than or equal to the float in the right float slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
-| `IF_EQI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Continues execution if the floats in the specified float slots are equal, and jumps to either `ELSE` or `ENDIF` otherwise. |
+| `IF_EQI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Continues execution if the ints in the specified int slots are equal, and jumps to either `ELSE` or `ENDIF` otherwise. |
+| `IF_NEQI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Continues execution if the ints in the specified int slots are not equal, and jumps to either `ELSE` or `ENDIF` otherwise. |
 | `IF_LTI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Continues execution if the int in the left int slot is less than the int in the right int slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
 | `IF_GTI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Continues execution if the int in the left int slot is greater than the int in the right int slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
 | `IF_LTEI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Continues execution if the int in the left int slot is less than or equal to the int in the right int slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
 | `IF_GTEI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Continues execution if the int in the left int slot is greater than or equal to the int in the right int slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
+| `TRUEF` | `arg0`: float register index | Continues execution if the float in the specified float register slot is greater than zero ("true") |
+| `FALSEF` | `arg0`: float register index | Continues execution if the float in the specified float register slot is less than or equal to zero ("false") |
+| `TRUEI` | `arg0`: int register index | Continues execution if the int in the specified int register slot is greater than zero ("true") |
+| `FALSEI` | `arg0`: int register index | Continues execution if the int in the specified int register slot is less than or equal to zero ("false") |
 | `ELSE` | (none) | Optional, defines the start of an "else" block for a matching "if" |
 | `ENDIF` | (none) | Defines the end of an "if" block |
 
