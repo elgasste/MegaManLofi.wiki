@@ -76,10 +76,10 @@ Jump to specific sections here:
 | `IF_GTI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Continues execution if the int in the left int slot is greater than the int in the right int slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
 | `IF_LTEI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Continues execution if the int in the left int slot is less than or equal to the int in the right int slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
 | `IF_GTEI` | `arg0`: int register index of left number<br>`arg1`: int register index of right number | Continues execution if the int in the left int slot is greater than or equal to the int in the right int slot, and jumps to either `ELSE` or `ENDIF` otherwise. |
-| `TRUEF` | `arg0`: float register index | Continues execution if the float in the specified float register slot is greater than zero ("true") |
-| `FALSEF` | `arg0`: float register index | Continues execution if the float in the specified float register slot is less than or equal to zero ("false") |
-| `TRUEI` | `arg0`: int register index | Continues execution if the int in the specified int register slot is greater than zero ("true") |
-| `FALSEI` | `arg0`: int register index | Continues execution if the int in the specified int register slot is less than or equal to zero ("false") |
+| `IF_TRUEF` | `arg0`: float register index | Continues execution if the float in the specified float register slot is greater than zero ("true") |
+| `IF_FALSEF` | `arg0`: float register index | Continues execution if the float in the specified float register slot is less than or equal to zero ("false") |
+| `IF_TRUEI` | `arg0`: int register index | Continues execution if the int in the specified int register slot is greater than zero ("true") |
+| `IF_FALSEI` | `arg0`: int register index | Continues execution if the int in the specified int register slot is less than or equal to zero ("false") |
 | `ELSE` | (none) | Optional, defines the start of an "else" block for a matching "if" |
 | `ENDIF` | (none) | Defines the end of an "if" block |
 
