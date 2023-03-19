@@ -4,6 +4,10 @@ It's never fun to write code without syntax highlighting. As such, I took a shot
 
 ![2023-03-19_16-52-08](https://user-images.githubusercontent.com/2153171/226208288-1257b00f-d8f9-466e-a1c3-31305d9b1aa2.png)
 
+## How To Get Visual Studio Code
+
+It's free! Just go here: https://code.visualstudio.com/
+
 ## Installation
 
 There are five simple steps to install this extension:
